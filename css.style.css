@@ -1,0 +1,154 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --accent-color: #fff;   /* زرد */
+    --bg-color: #080505;       /* مشکی */
+    --dark-color: #7A0000;
+    --hero-color: #4D0707;
+}
+
+@font-face {
+    font-family: 'bang';
+    src: url(../font/ARIALN.TTF);
+}
+
+body{
+    font-family: 'Vazirmatn', Arial, sans-serif;
+    background: url(./پچچچ.jpg)no-repeat center center/cover;
+}
+
+/* ---------- hero ---------- */
+.hero{
+    min-height: 55vh;
+    padding: 4rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+    background:
+        var(--hero-color) url(./mountains-blood-red.png) no-repeat center bottom / cover;
+}
+.title{
+    color: var(--accent-color);
+    font-size: clamp(2.75rem, 10vw, 6rem);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+.dots{
+    width: 70px;
+    height: 3px;
+    background: radial-gradient(circle, var(--accent-color) 1px, transparent 1.5px) 0 0 / 8px 3px repeat-x;
+}
+
+/* ---------- columns ---------- */
+.columns{
+    max-width: 1200px;
+    margin: 0 auto 3rem;
+    list-style: none;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: stretch;
+}
+.column{
+    width: 45%;
+    min-height: 35vh;
+    border: 2px solid var(--accent-color);
+    border-radius: 1rem;
+    overflow: hidden;
+}
+.diver{
+    width: 100%;
+    min-height: 5.5rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--accent-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+.diver-h2{
+    color: var(--bg-color);
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+/* ---------- icon ---------- */
+.icon{
+    flex-shrink: 0;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0.8rem;
+    border-radius: 50%;
+    background: var(--bg-color);
+    fill: none;
+    stroke: var(--accent-color);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- links ---------- */
+.links{
+    list-style: none;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.link{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid rgba(230, 222, 7, 0.35);
+    border-radius: 0.75rem;
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.link-name{
+    font-size: 1rem;
+    font-weight: 700;
+}
+.link-handle{
+    direction: ltr;
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+.link:hover{
+    background: var(--accent-color);
+    color: var(--bg-color);
+    transform: translateX(-4px);
+}
+.link:focus-visible{
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .link{ transition: none; }
+    .link:hover{ transform: none; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 800px){
+    .columns{
+        width: 90%;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    .column{
+        width: 100%;
+    }
+    .diver-h2{
+        font-size: 1.5rem;
+    }
+}
